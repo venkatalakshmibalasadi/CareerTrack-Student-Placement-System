@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://careertrack-backend-fiua.onrender.com/api";
 
 // ===============================
 // ADMIN AUTHENTICATION
@@ -91,7 +91,7 @@ function displayAdminJobs(jobs) {
             <h3>${job.jobTitle}</h3>
             <p><strong>Company:</strong> ${job.companyName}</p>
             <p><strong>Location:</strong> ${job.location || "Not specified"}</p>
-            <p><strong>Salary:</strong> ₹${job.salary || "Not specified"}</p>
+            <p><strong>Salary:</strong> â‚¹${job.salary || "Not specified"}</p>
         </div>
     `).join("");
 }
@@ -1182,7 +1182,7 @@ document.querySelectorAll('.admin-navigation a[href="#reportsSection"]')
 // ADMIN SETTINGS
 // ===============================
 
-const ADMIN_SETTINGS_API = "http://localhost:8080/api/admin";
+const ADMIN_SETTINGS_API = "https://careertrack-backend-fiua.onrender.com/api/admin";
 
 // Load current admin profile
 function loadAdminSettings() {

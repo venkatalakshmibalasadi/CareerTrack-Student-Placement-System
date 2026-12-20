@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:8080/api/students";
+const API_URL = "https://careertrack-backend-fiua.onrender.com/api/students";
 
 // STUDENT LOGIN
 const loginForm = document.getElementById("loginForm");

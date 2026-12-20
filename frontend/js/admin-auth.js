@@ -1,5 +1,5 @@
 
-const ADMIN_API = "http://localhost:8080/api/admin";
+const ADMIN_API = "https://careertrack-backend-fiua.onrender.com/api/admin";
 
 const adminLoginForm = document.getElementById("adminLoginForm");
 const adminLoginMessage = document.getElementById("adminLoginMessage");

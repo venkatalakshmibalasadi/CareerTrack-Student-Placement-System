@@ -3,7 +3,7 @@
 // CAREERTRACK - STUDENT DASHBOARD
 // ==========================================
 
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://careertrack-backend-fiua.onrender.com/api";
 
 let allJobs = [];
 let allApplications = [];
@@ -362,7 +362,7 @@ function displayJobs(jobs) {
 
         const badge = document.createElement("span");
         badge.className = "job-badge";
-        badge.textContent = "✓ Active";
+        badge.textContent = "âœ“ Active";
 
         header.append(logo, badge);
 
@@ -374,13 +374,13 @@ function displayJobs(jobs) {
 
         const location = document.createElement("p");
         location.textContent =
-            `📍 ${job.location || "Not specified"}`;
+            `ðŸ“ ${job.location || "Not specified"}`;
 
         const salary = document.createElement("p");
         salary.className = "job-salary";
 
         salary.textContent = job.salary
-            ? `💰 ₹${Number(job.salary).toLocaleString("en-IN")} per year`
+            ? `ðŸ’° â‚¹${Number(job.salary).toLocaleString("en-IN")} per year`
             : "Salary not specified";
 
         const description = document.createElement("p");
