@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerTrack | Admin Login</title>
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+
+<body class="admin-split-login">
+
+    <div class="admin-split-wrapper">
+
+        <div class="admin-split-left">
+
+            <div class="admin-split-brand">
+                <div class="admin-split-brand-icon">C</div>
+                <span>CareerTrack</span>
+            </div>
+
+            <div class="admin-split-welcome">
+
+                <span class="admin-split-tag">ADMINISTRATOR PORTAL</span>
+
+                <h1>Manage.<br>
+                    <span>Monitor. Succeed.</span>
+                </h1>
+
+                <p>
+                    Manage students, job opportunities and placement
+                    activities through your CareerTrack administration portal.
+                </p>
+
+                <div class="admin-split-feature">✓ Manage student records</div>
+                <div class="admin-split-feature">✓ Manage jobs and companies</div>
+                <div class="admin-split-feature">✓ Monitor placement activities</div>
+
+            </div>
+
+            <p class="admin-split-footer">
+                © 2026 CareerTrack. All rights reserved.
+            </p>
+
+        </div>
+
+        <div class="admin-split-right">
+
+            <div class="admin-split-card">
+
+                <div class="admin-split-symbol">🔐</div>
+
+                <p class="admin-split-small">ADMINISTRATOR ACCESS</p>
+
+                <h2>Welcome Back!</h2>
+
+                <p class="admin-split-description">
+                    Login to access your admin dashboard.
+                </p>
+
+                <form id="adminLoginForm">
+
+                    <label for="adminEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        placeholder="Enter admin email"
+                        required
+                    >
+
+                    <label for="adminPassword">Password</label>
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                    <p id="adminLoginMessage"></p>
+
+                    <button type="submit" id="adminLoginBtn">
+                        Login to Dashboard →
+                    </button>
+
+                </form>
+
+                <p class="admin-split-footer-text">
+                    CareerTrack Placement Management System
+                </p>
+
+                <a href="index.html" class="admin-split-back">
+                    ← Back to Login Selection
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/admin-auth.js"></script>
+
+</body>
+</html>

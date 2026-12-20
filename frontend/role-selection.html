@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerTrack | Welcome</title>
+    <link rel="stylesheet" href="css/style.css?v=3">
+
+    <style>
+        .role-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #f3efff, #e8e5ff);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .role-card {
+            background: white;
+            width: 100%;
+            max-width: 850px;
+            padding: 55px 40px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(65, 45, 130, 0.12);
+        }
+
+        .role-card h1 {
+            color: #6545c5;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .role-card > p {
+            color: #777;
+            margin-bottom: 38px;
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .role-option {
+            padding: 35px 20px;
+            border: 1px solid #e8e2fa;
+            border-radius: 18px;
+            background: #faf9ff;
+            transition: 0.3s;
+        }
+
+        .role-option:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(90, 60, 170, 0.13);
+        }
+
+        .role-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .role-option h2 {
+            color: #35245f;
+            margin-bottom: 10px;
+        }
+
+        .role-option p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .role-option button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #704bd1;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .role-option button:hover {
+            background: #5735b3;
+        }
+
+        @media (max-width: 600px) {
+            .role-options {
+                grid-template-columns: 1fr;
+            }
+
+            .role-card {
+                padding: 35px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="role-page">
+        <div class="role-card">
+            <h1>CareerTrack</h1>
+            <p>Your Career Journey Starts Here</p>
+
+            <h2 style="color:#35245f; margin-bottom:25px;">
+                Select Your Login Type
+            </h2>
+
+            <div class="role-options">
+
+                <div class="role-option">
+                    <div class="role-icon">🎓</div>
+                    <h2>Student</h2>
+                    <p>Login to explore jobs and manage your applications.</p>
+                    <button onclick="window.location.href='index.html'">
+                        Student Login
+                    </button>
+                </div>
+
+                <div class="role-option">
+                    <div class="role-icon">🛡️</div>
+                    <h2>Admin</h2>
+                    <p>Login to manage students, jobs and placements.</p>
+                    <button onclick="window.location.href='admin-login.html'">
+                        Admin Login
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

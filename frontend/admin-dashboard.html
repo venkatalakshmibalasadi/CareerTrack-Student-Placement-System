@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerTrack | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body class="admin-body">
+
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <h2>CareerTrack</h2>
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <nav class="admin-navigation">
+            <a href="#adminDashboard" class="active">🏠 Dashboard</a>
+            <a href="#studentsSection">👨‍🎓 Students</a>
+            <a href="#jobsSection">💼 Manage Jobs</a>
+            <a href="#applicationsSection">📄 Applications</a>
+            <a href="#companiesSection">🏢 Companies</a>
+            <a href="#reportsSection">📊 Reports & Analytics</a>
+            <a href="#settingsSection">⚙️ Settings</a>
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+            <p>CareerTrack Platform</p>
+            <button id="adminLogoutBtn">↪ Logout</button>
+        </div>
+    </aside>
+
+    <main class="admin-main" id="adminDashboard">
+
+        <header class="admin-topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage your placement platform</p>
+            </div>
+            <div class="admin-welcome">
+                <span>👋 Welcome,</span>
+                <strong id="adminName">Admin</strong>
+            </div>
+        </header>
+
+        <section class="admin-stats">
+            <div class="admin-stat-card">
+                <span>👨‍🎓</span>
+                <p>Total Students</p>
+                <h2 id="adminTotalStudents">0</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>💼</span>
+                <p>Total Jobs</p>
+                <h2 id="adminTotalJobs">0</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>📄</span>
+                <p>Applications</p>
+                <h2 id="adminTotalApplications">0</h2>
+            </div>
+
+            <div class="admin-stat-card">
+                <span>🎉</span>
+                <p>Selected Students</p>
+                <h2 id="adminSelectedStudents">0</h2>
+            </div>
+        </section>
+
+        
+<section class="admin-content-section" id="studentsSection">
+
+    <div class="admin-section-header">
+        <div>
+            <h2>Student Management</h2>
+            <p>View, search and manage all registered students.</p>
+        </div>
+        <span class="student-count-badge" id="adminStudentCount">
+            0 Students
+        </span>
+    </div>
+
+    <!-- Student Search and Filters -->
+    <div class="student-toolbar">
+
+        <div class="student-search-box">
+            <span>🔍</span>
+            <input
+                type="text"
+                id="studentSearch"
+                placeholder="Search by name or email..."
+            >
+        </div>
+
+        <select id="departmentFilter">
+            <option value="">All Departments</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+            <option value="CIVIL">CIVIL</option>
+        </select>
+
+        <select id="sortCgpa">
+            <option value="">Sort by CGPA</option>
+            <option value="high">Highest CGPA</option>
+            <option value="low">Lowest CGPA</option>
+        </select>
+
+    </div>
+
+    <div id="adminStudentsContainer"></div>
+
+</section>
+
+
+        
+<section class="admin-content-section jobs-management-section" id="jobsSection">
+
+    <div class="jobs-section-header">
+        <div>
+            <span class="jobs-eyebrow">PLACEMENT CONTROL CENTER</span>
+            <h2>Manage Jobs</h2>
+            <p>Explore and manage all placement opportunities available to students.</p>
+        </div>
+
+        <div class="jobs-header-icon">💼</div>
+    </div>
+
+    <div class="jobs-overview-card">
+        <div class="jobs-overview-icon">📢</div>
+        <div>
+            <h3>Placement Opportunities</h3>
+            <p>Keep track of companies and opportunities listed on CareerTrack.</p>
+        </div>
+    </div>
+
+    <div class="jobs-list-header">
+        <div>
+            <h3>Available Jobs</h3>
+            <p>Currently listed placement opportunities</p>
+        </div>
+        <span class="jobs-live-badge">● Live Listings</span>
+    </div>
+
+    <div id="adminJobsContainer"></div>
+
+</section>
+
+
+        <section class="admin-content-section" id="applicationsSection">
+            <h2>Application Management</h2>
+            <p>Review student applications and update their status.</p>
+            <div id="adminApplicationsContainer"></div>
+        </section>
+
+        
+<section class="admin-content-section companies-management-section" id="companiesSection">
+
+    <div class="companies-header">
+        <div>
+            <span class="companies-eyebrow">PLACEMENT PARTNERS</span>
+            <h2>Companies Management</h2>
+            <p>Manage organizations and their placement information.</p>
+        </div>
+
+        <button type="button" id="addCompanyBtn" class="add-company-btn">
+            + Add Company
+        </button>
+    </div>
+
+    <div class="companies-overview">
+        <div>
+            <span>🏢</span>
+            <div>
+                <p>Total Companies</p>
+                <h3 id="totalCompanies">0</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="companies-toolbar">
+        <input
+            type="text"
+            id="companySearch"
+            placeholder="Search companies..."
+        >
+    </div>
+
+    <div id="adminCompaniesContainer" class="admin-companies-grid"></div>
+
+</section>
+
+
+        
+<section class="admin-content-section reports-section" id="reportsSection">
+
+    <div class="reports-header">
+        <div>
+            <span class="companies-eyebrow">CAREERTRACK INSIGHTS</span>
+            <h2>Reports & Analytics</h2>
+            <p>Track placement performance and application statistics.</p>
+        </div>
+        <button id="downloadReportsBtn" class="add-company-btn">
+            ↓ Download CSV
+        </button>
+    </div>
+
+    <div class="reports-stats-grid">
+        <div class="report-stat-card">
+            <span>👨‍🎓</span>
+            <p>Total Students</p>
+            <h2 id="reportTotalStudents">0</h2>
+        </div>
+
+        <div class="report-stat-card">
+            <span>💼</span>
+            <p>Total Jobs</p>
+            <h2 id="reportTotalJobs">0</h2>
+        </div>
+
+        <div class="report-stat-card">
+            <span>📄</span>
+            <p>Total Applications</p>
+            <h2 id="reportTotalApplications">0</h2>
+        </div>
+
+        <div class="report-stat-card">
+            <span>🎉</span>
+            <p>Selected Applications</p>
+            <h2 id="reportSelected">0</h2>
+        </div>
+    </div>
+
+    <div class="reports-charts-grid">
+        <div class="report-chart-card">
+            <h3>Application Status</h3>
+            <div id="applicationStatusChart"></div>
+        </div>
+
+        <div class="report-chart-card">
+            <h3>Department-wise Students</h3>
+            <div id="departmentChart"></div>
+        </div>
+    </div>
+
+    <div class="report-chart-card placement-overview">
+        <h3>Placement Overview</h3>
+        <p id="placementRate">Placement success rate: 0%</p>
+        <div class="report-progress">
+            <div id="placementProgress"></div>
+        </div>
+    </div>
+
+    <p id="reportsMessage"></p>
+
+</section>
+
+
+        
+<section class="admin-content-section settings-section" id="settingsSection">
+
+    <h2>Account Settings</h2>
+    <p>Manage your administrator profile and account.</p>
+
+    <div class="report-chart-card">
+        <h3>Admin Profile</h3>
+
+        <div class="company-form-grid">
+            <div class="company-form-group">
+                <label>Full Name</label>
+                <input type="text" id="settingsAdminName">
+            </div>
+
+            <div class="company-form-group">
+                <label>Email Address</label>
+                <input type="email" id="settingsAdminEmail">
+            </div>
+        </div>
+        <div class="company-form-group">
+    <label>Current Password</label>
+    <input type="password" id="profileCurrentPassword"
+           placeholder="Enter current password">
+</div>
+
+        <button type="button" class="add-company-btn"
+                id="saveAdminProfileBtn">
+            Save Profile
+        </button>
+
+        <p id="settingsProfileMessage"></p>
+    </div>
+
+    <div class="report-chart-card" style="margin-top: 22px;">
+        <h3>Change Password</h3>
+
+        <div class="company-form-grid">
+            <div class="company-form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentAdminPassword">
+            </div>
+
+            <div class="company-form-group">
+                <label>New Password</label>
+                <input type="password" id="newAdminPassword">
+            </div>
+
+            <div class="company-form-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="confirmAdminPassword">
+            </div>
+        </div>
+
+        <button type="button" class="add-company-btn"
+                id="changeAdminPasswordBtn">
+            Update Password
+        </button>
+
+        <p id="settingsPasswordMessage"></p>
+    </div>
+
+</section>
+
+
+<!-- Student Profile Modal -->
+<div class="profile-modal-overlay" id="studentProfileModal">
+
+    <div class="student-profile-modal">
+
+        <button class="profile-close-btn" id="closeStudentProfile">
+            &times;
+        </button>
+
+        <div class="student-profile-header">
+            <div class="student-avatar" id="profileAvatar">S</div>
+
+            <div>
+                <h2 id="profileStudentName">Student Name</h2>
+                <p id="profileStudentDepartment">Department</p>
+            </div>
+        </div>
+
+        <div class="student-profile-details">
+
+            <div class="profile-detail">
+                <span>Email Address</span>
+                <strong id="profileStudentEmail">-</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Phone Number</span>
+                <strong id="profileStudentPhone">-</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Graduation Year</span>
+                <strong id="profileStudentYear">-</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>CGPA</span>
+                <strong id="profileStudentCgpa">-</strong>
+            </div>
+
+            <div class="profile-detail profile-skills-detail">
+                <span>Skills</span>
+                <strong id="profileStudentSkills">-</strong>
+            </div>
+
+        </div>
+
+        
+<div class="student-profile-actions">
+
+    <button class="profile-edit-action" id="editStudentBtn">
+        ✏️ Edit Profile
+    </button>
+
+    <button class="profile-close-action" id="closeStudentProfileBottom">
+        Close
+    </button>
+
+</div>
+
+
+    </div>
+
+</div>
+
+<!-- Edit Student Profile Modal -->
+<div class="profile-modal-overlay" id="editStudentModal">
+
+    <div class="student-profile-modal edit-student-modal">
+
+        <button class="profile-close-btn" id="closeEditStudent">
+            &times;
+        </button>
+
+        <h2 class="edit-student-title">Edit Student Profile</h2>
+        <p class="edit-student-subtitle">
+            Update the student's academic and personal details.
+        </p>
+
+        <form id="editStudentForm">
+
+            <input type="hidden" id="editStudentId">
+
+            <div class="edit-student-form-grid">
+
+                <div class="edit-form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editStudentName" required>
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="editStudentEmail" required>
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="editStudentPhone">
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Department</label>
+                    <select id="editStudentDepartment">
+                        <option value="">Select Department</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="IT">IT</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="CIVIL">CIVIL</option>
+                    </select>
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Graduation Year</label>
+                    <input type="number" id="editStudentYear" min="2020" max="2035">
+                </div>
+
+                <div class="edit-form-group">
+                    <label>CGPA</label>
+                    <input type="number" id="editStudentCgpa"
+                           min="0" max="10" step="0.01">
+                </div>
+
+                <div class="edit-form-group full-width">
+                    <label>Skills</label>
+                    <textarea id="editStudentSkills"
+                              rows="3"
+                              placeholder="Java, Python, SQL..."></textarea>
+                </div>
+
+            </div>
+
+            <p id="editStudentMessage"></p>
+
+            <div class="edit-student-actions">
+                <button type="button" class="profile-close-action"
+                        id="cancelStudentEdit">
+                    Cancel
+                </button>
+
+                <button type="submit" class="profile-edit-action"
+                        id="saveStudentChanges">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    </main>
+
+    
+
+<!-- Add / Edit Company Modal -->
+<div class="company-modal" id="companyModal">
+
+    <div class="company-modal-content">
+
+        <div class="company-modal-header">
+            <div>
+                <span>CAREERTRACK</span>
+                <h2 id="companyModalTitle">Add New Company</h2>
+            </div>
+
+            <button type="button" id="closeCompanyModal">&times;</button>
+        </div>
+
+        <form id="companyForm">
+
+            <input type="hidden" id="companyId">
+
+            <div class="company-form-grid">
+
+                <div class="company-form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName" required>
+                </div>
+
+                <div class="company-form-group">
+                    <label>Industry</label>
+                    <input type="text" id="companyIndustry"
+                           placeholder="IT, Finance, Healthcare...">
+                </div>
+
+                <div class="company-form-group">
+                    <label>Location</label>
+                    <input type="text" id="companyLocation">
+                </div>
+
+                <div class="company-form-group">
+                    <label>Website</label>
+                    <input type="url" id="companyWebsite"
+                           placeholder="https://example.com">
+                </div>
+
+                <div class="company-form-group">
+                    <label>Contact Email</label>
+                    <input type="email" id="companyEmail">
+                </div>
+
+                <div class="company-form-group">
+                    <label>Contact Phone</label>
+                    <input type="tel" id="companyPhone">
+                </div>
+
+                <div class="company-form-group full-width">
+                    <label>Description</label>
+                    <textarea id="companyDescription"
+                              rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <p id="companyFormMessage"></p>
+
+            <div class="company-form-actions">
+                <button type="button" id="cancelCompanyBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveCompanyBtn">
+                    Save Company
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+<script src="js/admin-dashboard.js"></script>
+</body>
+</html>

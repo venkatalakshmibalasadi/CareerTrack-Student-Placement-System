@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerTrack | Student Registration</title>
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+
+<body class="student-login-page">
+
+    <div class="student-login-wrapper">
+
+        <div class="student-login-left">
+
+            <div class="student-brand">
+                <div class="student-brand-icon">C</div>
+                <span>CareerTrack</span>
+            </div>
+
+            <div class="student-welcome-content">
+
+                <span class="student-welcome-tag">START YOUR JOURNEY</span>
+
+                <h1>Your Future.<br>
+                    <span>Your Opportunities.</span>
+                </h1>
+
+                <p>
+                    Create your student account and take the first step
+                    towards discovering exciting career opportunities.
+                </p>
+
+                <div class="student-feature">
+                    <span>✓</span> Build your professional profile
+                </div>
+
+                <div class="student-feature">
+                    <span>✓</span> Discover job opportunities
+                </div>
+
+                <div class="student-feature">
+                    <span>✓</span> Connect with recruiters
+                </div>
+
+            </div>
+
+            <p class="student-left-footer">
+                © 2026 CareerTrack. All rights reserved.
+            </p>
+
+        </div>
+
+        <div class="student-login-right">
+
+            <div class="student-login-card student-register-card">
+
+                <div class="student-login-symbol">🎓</div>
+
+                <p class="student-login-small">JOIN CAREERTRACK</p>
+
+                <h2>Create Your Account</h2>
+
+                <p class="student-login-description">
+                    Fill in your details to get started.
+                </p>
+
+                <form id="registerForm">
+
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName"
+                           placeholder="Enter your full name" required>
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="name@example.com" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                           placeholder="Create a password" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="text" id="phone"
+                           placeholder="Enter phone number" required>
+
+                    <label for="department">Department</label>
+                    <input type="text" id="department"
+                           placeholder="e.g. CSE, ECE, EEE" required>
+
+                    <label for="graduationYear">Graduation Year</label>
+                    <input type="number" id="graduationYear"
+                           placeholder="e.g. 2027" required>
+
+                    <label for="cgpa">CGPA</label>
+                    <input type="number" id="cgpa"
+                           placeholder="Enter your CGPA"
+                           step="0.01" min="0" max="10" required>
+
+                    <label for="skills">Skills</label>
+                    <input type="text" id="skills"
+                           placeholder="Java, Python, SQL" required>
+
+                    <button type="submit" class="student-login-button">
+                        Create Account <span>→</span>
+                    </button>
+
+                </form>
+
+                <p id="message"></p>
+
+                <div class="student-register-area">
+                    Already registered?
+                    <a href="index.html">Login Here</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
